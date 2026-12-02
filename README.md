@@ -173,7 +173,7 @@ The published fisheye is geometrically an **exact 4× downscale** of the
 rear-lens stream in 5.7K30 `.insv` recordings (verified by registration:
 scale 0.2503, rotation ≤0.04°). Train on recordings downscaled with
 `cv2.resize` to the deployment mode size; expect a small texture gap
-(preview is ~15% contrastier from in-camera sharpening + 2 Mbps H.264).
+(the preview is sharpened in camera and coded as H.264).
 
 ## Consumer notes
 
