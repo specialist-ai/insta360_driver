@@ -87,6 +87,8 @@ class Slot {
       if (!sws_) {
         return;
       }
+      const int* bt709 = sws_getCoefficients(SWS_CS_ITU709);
+      sws_setColorspaceDetails(sws_, bt709, 1, bt709, 1, 0, 1 << 16, 1 << 16);
       const std::uint8_t* source[3] = {frame.y, frame.u, frame.v};
       const int source_stride[3] = {frame.yStride, frame.uvStride, frame.uvStride};
       std::uint8_t* destination[1] = {scratch_.pixels.data()};

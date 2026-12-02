@@ -168,13 +168,13 @@ class CameraNode : public rclcpp::Node {
 
   void publishBgr(Camera& cam, const insta360::Frame& f, const rclcpp::Time& stamp) {
     auto msg = makeImage(cam, f, stamp, "bgr8", static_cast<size_t>(f.width) * 3);
-    // SDK delivers full-range YUV420P; set ITU-601 coefficients with full range
+    // SDK delivers full-range YUV420P; set ITU-709 coefficients with full range
     // on src and dst so the BGR colors decode correctly.
     const bool fresh = !cam.sws;
     cam.sws = sws_getCachedContext(cam.sws, f.width, f.height, AV_PIX_FMT_YUV420P, f.width, f.height, AV_PIX_FMT_BGR24, SWS_BILINEAR,
                                    nullptr, nullptr, nullptr);
     if (fresh && cam.sws)
-      sws_setColorspaceDetails(cam.sws, sws_getCoefficients(SWS_CS_ITU601), 1, sws_getCoefficients(SWS_CS_ITU601), 1, 0, 1 << 16, 1 << 16);
+      sws_setColorspaceDetails(cam.sws, sws_getCoefficients(SWS_CS_ITU709), 1, sws_getCoefficients(SWS_CS_ITU709), 1, 0, 1 << 16, 1 << 16);
     const uint8_t* src[4] = {f.y, f.u, f.v, nullptr};
     const int srcStride[4] = {f.yStride, f.uvStride, f.uvStride, 0};
     uint8_t* dst[4] = {msg->data.data(), nullptr, nullptr, nullptr};
