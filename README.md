@@ -69,7 +69,7 @@ one camera named after the node, so `/insta360_camera/image_raw`:
   `pixel_format` param (the free Y plane, skipping the YUV->BGR convert).
   QoS RELIABLE keep_last(1).
 - `<name>/image_raw/ffmpeg` — `FFMPEGPacket` h264: the CAMERA'S OWN bitstream,
-  pass-through (no decode->re-encode round trip, no quality loss, ~0.25 MB/s).
+  pass-through (no decode->re-encode round trip, no quality loss, ~0.5 MB/s).
   Named per `ffmpeg_image_transport`, so an `image_transport` subscriber on
   `image_raw` with the `ffmpeg` transport decodes it directly; or rosbag it raw.
 
@@ -91,7 +91,8 @@ path silently degrades to normal DDS.)
 
 Parameters: `cameras` (list of `"name"` or `"name:serial"`; default one camera
 named after the node), `mode` (see Modes), `pixel_format` (bgr8|mono8), `sensor`
-(rear|front|all), `bitrate`, `publish_h264`. Invalid mode or sensor values fail
+(rear|front|all), `bitrate` (ignored in 720 mode, which streams ~4 Mbit/s),
+`publish_h264`. Invalid mode or sensor values fail
 fast at startup rather than being forwarded to the camera (arbitrary resolution
 ids can wedge it). Image conversions are skipped while a topic has no subscribers.
 
